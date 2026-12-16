@@ -1,0 +1,72 @@
+# Glossário de termos musicais
+
+- **Acidente:** sinal que altera a altura de uma nota (sustenido, bemol, bequadro).
+- **Acorde:** três ou mais notas diferentes tocadas ao mesmo tempo.
+- **Andamento:** a velocidade da música, medida em BPM.
+- **Arpejo:** as notas de um acorde tocadas uma depois da outra.
+- **Armadura de clave:** sustenidos ou bemóis escritos no início da pauta, que indicam a tonalidade.
+- **Backbeat:** acento nos tempos 2 e 4 do compasso 4/4, típico do rock e do pop.
+- **Baixo contínuo:** linha de baixo com cifras numéricas do período barroco, completada pelo cravo ou órgão.
+- **Bend:** puxar a corda lateralmente para elevar a altura da nota.
+- **BPM:** batidas por minuto, unidade do andamento.
+- **Breakdown:** seção pesada e lenta, comum no metalcore e no nu metal.
+- **Cadência:** sequência de acordes que encerra uma frase musical.
+- **Campo harmônico:** conjunto de acordes formados a partir dos graus de uma escala.
+- **Cifra:** notação de acordes por letras e símbolos (C, Dm, G7).
+- **Clave:** símbolo no início da pauta que define o nome das notas nas linhas e espaços.
+- **Coda:** trecho final de uma música.
+- **Compasso:** grupo de tempos com acentuação regular, indicado por uma fórmula como 4/4.
+- **Contratempo:** nota que acontece na parte fraca do tempo, com silêncio na parte forte.
+- **Cromatismo:** uso de notas a um semitom de distância, fora da escala da tonalidade.
+- **Dinâmica:** variações de intensidade (piano, forte, crescendo).
+- **Dissonância:** intervalo ou acorde que soa tenso e pede resolução.
+- **Dominante:** o V grau da escala e a função de tensão que resolve na tônica.
+- **Drop D:** afinação em que só a corda mais grave da guitarra ou do baixo desce um tom, de Mi para Ré.
+- **Enarmonia:** notas com nomes diferentes e o mesmo som, como Dó♯ e Ré♭.
+- **Escala:** sequência organizada de notas dentro de uma oitava.
+- **Extensão (tensão):** nota acrescentada além da sétima num acorde (9, 11, 13).
+- **Fermata:** sinal que manda prolongar uma nota ou pausa à vontade.
+- **Fundamental:** a nota que dá nome ao acorde.
+- **Ghost note:** nota abafada, quase sem altura, usada para dar groove.
+- **Grau:** a posição de uma nota dentro da escala (I, II, III...).
+- **Groove:** a sensação rítmica de uma levada, o "balanço".
+- **Harmonia:** a combinação de notas simultâneas e a forma como os acordes se encadeiam.
+- **Harmônico:** frequência múltipla da fundamental; também o som cristalino obtido ao encostar levemente o dedo na corda sobre certos trastes.
+- **Intervalo:** distância de altura entre duas notas.
+- **Inversão:** acorde com outra nota que não a fundamental no baixo.
+- **Legato:** notas ligadas, sem interrupção.
+- **Melodia:** sucessão de notas que forma uma linha musical reconhecível.
+- **Metrônomo:** aparelho ou aplicativo que marca a pulsação num andamento definido.
+- **Modo:** escala obtida a partir de diferentes graus de outra escala, como o dórico ou o frígio.
+- **Modulação:** mudança de tonalidade dentro de uma música.
+- **Oitava:** intervalo entre uma nota e a próxima de mesmo nome, com o dobro da frequência.
+- **Ostinato:** padrão melódico ou rítmico repetido insistentemente.
+- **Palm mute:** técnica de abafar as cordas com a lateral da mão perto da ponte.
+- **Pausa:** símbolo de silêncio com duração definida.
+- **Pedal (nota pedal):** nota sustentada ou repetida, normalmente no grave, enquanto a harmonia muda por cima.
+- **Pentatônica:** escala de cinco notas.
+- **Polirritmia:** dois ou mais ritmos independentes soando ao mesmo tempo, como 3 contra 2.
+- **Power chord:** acorde só com fundamental e quinta, base do rock e do metal.
+- **Progressão:** sequência de acordes.
+- **Quiáltera:** divisão irregular do tempo, como a tercina.
+- **Riff:** frase curta e marcante repetida, geralmente na guitarra ou no baixo.
+- **Semitom:** a menor distância entre duas notas no sistema ocidental; uma casa no braço do baixo.
+- **Sensível:** o 7º grau da escala, a um semitom da tônica.
+- **Síncope:** deslocamento do acento rítmico para uma parte fraca do tempo, prolongando a nota até a parte forte seguinte.
+- **Slap:** técnica de baixo em que o polegar bate a corda contra os trastes.
+- **Staccato:** notas curtas e destacadas.
+- **Subdominante:** o IV grau e a função de afastamento da tônica.
+- **Swing:** subdivisão com sensação ternária, característica do jazz e do blues.
+- **Tablatura:** escrita que indica a corda e a casa a tocar.
+- **Tessitura:** a faixa de notas em que uma voz ou instrumento soa confortável.
+- **Tétrade:** acorde de quatro notas (tríade mais a sétima).
+- **Timbre:** a "cor" característica do som de cada instrumento ou voz.
+- **Tom:** intervalo de dois semitons; também usado como sinônimo de tonalidade.
+- **Tônica:** o I grau da escala, centro de repouso da tonalidade.
+- **Tonalidade:** o centro tonal de uma música e a escala que organiza suas notas e acordes.
+- **Transposição:** mudar uma música de tonalidade, mantendo as relações entre as notas.
+- **Tríade:** acorde de três notas empilhadas em terças.
+- **Trítono:** intervalo de três tons inteiros (quarta aumentada ou quinta diminuta).
+- **Uníssono:** duas ou mais vozes ou instrumentos tocando a mesma nota.
+- **Voicing:** a forma como as notas de um acorde são distribuídas entre as vozes ou no instrumento.
+- **Walking bass:** linha de baixo com uma nota por tempo, caminhando entre os acordes, típica do jazz.

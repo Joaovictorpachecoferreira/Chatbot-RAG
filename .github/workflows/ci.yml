@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[dev]"
+      - run: ruff check src tests
+      - run: ruff format --check src tests
+      - run: pytest -q
+      - name: Avaliação da busca (falha se acertar menos de 90%)
+        run: chatbot-rag avaliar --top-k 3 --min-hit 0.9
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t chatbot-rag .
+      - name: Sobe o container e faz uma pergunta
+        run: |
+          docker run -d --name chatbot -p 8000:8000 chatbot-rag
+          for i in $(seq 1 20); do curl -fs localhost:8000/health && break; sleep 1; done
+          curl -fs -X POST localhost:8000/ask -H 'Content-Type: application/json' \
+            -d '{"question": "O que é um trítono?"}' | tee resposta.json
+          grep -q "intervalos.md" resposta.json

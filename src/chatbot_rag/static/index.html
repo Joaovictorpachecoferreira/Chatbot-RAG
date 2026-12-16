@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chatbot de Música (RAG)</title>
+<style>
+  :root { color-scheme: light dark; --bg:#f6f7f9; --card:#fff; --text:#1d2330; --muted:#667085; --accent:#6d28d9; --border:#e4e7ec; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0f1117; --card:#181b24; --text:#e6e8ee; --muted:#98a2b3; --accent:#a78bfa; --border:#2a2f3c; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); }
+  header { padding:20px 24px 8px; max-width:860px; margin:0 auto; }
+  header h1 { margin:0; font-size:1.4rem; }
+  header p { margin:4px 0 0; color:var(--muted); font-size:.92rem; }
+  main { max-width:860px; margin:0 auto; padding:8px 24px 120px; }
+  .msg { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; margin:12px 0; line-height:1.5; }
+  .msg.user { border-left:4px solid var(--accent); }
+  .msg .who { font-size:.75rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin-bottom:4px; }
+  .sources { margin-top:10px; font-size:.82rem; color:var(--muted); }
+  .sources li.cited { color:var(--text); }
+  .meta { margin-top:6px; font-size:.75rem; color:var(--muted); }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+  .chips button { border:1px solid var(--border); background:var(--card); color:var(--text); border-radius:999px; padding:6px 12px; cursor:pointer; font-size:.85rem; }
+  form { position:fixed; bottom:0; left:0; right:0; background:var(--bg); border-top:1px solid var(--border); padding:14px 24px; }
+  form .row { max-width:860px; margin:0 auto; display:flex; gap:8px; }
+  input { flex:1; padding:12px 14px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--text); font-size:1rem; }
+  button[type=submit] { padding:12px 18px; border-radius:10px; border:0; background:var(--accent); color:#fff; font-weight:600; cursor:pointer; }
+  button:disabled { opacity:.6; cursor:wait; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🎸 Chatbot de Música</h1>
+  <p id="info">Pergunte sobre teoria musical, harmonia, ritmo, baixo e gêneros. As respostas vêm só da base de conhecimento, com as fontes.</p>
+</header>
+<main id="chat">
+  <div class="chips" id="chips"></div>
+</main>
+<form id="form">
+  <div class="row">
+    <input id="q" autocomplete="off" placeholder="Ex.: O que é o modo frígio?" minlength="2" maxlength="1000" required>
+    <button type="submit" id="send">Perguntar</button>
+  </div>
+</form>
+<script>
+const chat = document.getElementById("chat");
+const form = document.getElementById("form");
+const input = document.getElementById("q");
+const send = document.getElementById("send");
+const examples = [
+  "O que é o modo frígio?",
+  "Quantos semitons tem uma terça maior?",
+  "Como montar uma linha de walking bass?",
+  "O que caracteriza o nu metal?",
+  "O que é uma cadência de engano?",
+  "Quanto vale uma colcheia?"
+];
+const chips = document.getElementById("chips");
+for (const ex of examples) {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = ex;
+  b.onclick = () => { input.value = ex; form.requestSubmit(); };
+  chips.appendChild(b);
+}
+
+function bubble(kind, text) {
+  const div = document.createElement("div");
+  div.className = "msg " + kind;
+  const who = document.createElement("div");
+  who.className = "who"; who.textContent = kind === "user" ? "Você" : "Chatbot";
+  const body = document.createElement("div");
+  body.textContent = text;
+  div.append(who, body);
+  chat.appendChild(div);
+  div.scrollIntoView({ behavior: "smooth", block: "end" });
+  return div;
+}
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const question = input.value.trim();
+  if (question.length < 2) return;
+  bubble("user", question);
+  input.value = ""; send.disabled = true;
+  const pending = bubble("bot", "Procurando na base…");
+  try {
+    const res = await fetch("/ask", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || "Erro " + res.status);
+    pending.lastChild.textContent = data.answer;
+    if (data.sources.length) {
+      const ul = document.createElement("ol");
+      ul.className = "sources";
+      for (const s of data.sources) {
+        const li = document.createElement("li");
+        li.textContent = s.document + " › " + s.section + " (" + s.score.toFixed(2) + ")";
+        if (s.cited) li.className = "cited";
+        ul.appendChild(li);
+      }
+      pending.appendChild(ul);
+    }
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    meta.textContent = "LLM: " + data.llm + " · embeddings: " + data.embeddings + " · " + data.elapsed_ms + " ms";
+    pending.appendChild(meta);
+  } catch (err) {
+    pending.lastChild.textContent = "Não consegui responder: " + err.message;
+  } finally {
+    send.disabled = false; input.focus();
+  }
+});
+
+fetch("/health").then(r => r.json()).then(h => {
+  document.getElementById("info").textContent +=
+    " Base atual: " + h.documents + " documentos e " + h.chunks + " trechos.";
+}).catch(() => {});
+</script>
+</body>
+</html>

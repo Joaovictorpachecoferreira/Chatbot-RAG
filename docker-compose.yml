@@ -1,0 +1,18 @@
+services:
+  chatbot:
+    build: .
+    image: chatbot-rag:latest
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - dados:/data
+      # Descomente para editar a base sem reconstruir a imagem
+      # (depois chame POST /reindex):
+      # - ./base_conhecimento:/app/base_conhecimento:ro
+    restart: unless-stopped
+
+volumes:
+  dados:
