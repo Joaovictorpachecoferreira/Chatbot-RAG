@@ -17,8 +17,8 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - run: pip install -e ".[dev]"
-      - run: ruff check src tests
-      - run: ruff format --check src tests
+      - run: ruff check src tests scripts pages
+      - run: ruff format --check src tests scripts pages
       - run: pytest -q
       - name: Avaliação da busca (falha se acertar menos de 90%)
         run: chatbot-rag avaliar --top-k 3 --min-hit 0.9

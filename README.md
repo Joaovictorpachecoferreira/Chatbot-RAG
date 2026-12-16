@@ -4,6 +4,8 @@ Chatbot em Python e FastAPI que responde perguntas sobre teoria musical, harmoni
 
 > Projeto de portfólio. Os 26 textos da base (cerca de 110 mil caracteres) foram escritos do zero para este projeto. Roda inteiro na sua máquina, sem chave de API; se você tiver uma, ele passa a usar um LLM de verdade.
 
+**[▶️ Abrir a demonstração online](https://joaovictorpachecoferreira.github.io/Chatbot-RAG/)**: o mesmo chatbot rodando no navegador, sem servidor. A primeira carga leva alguns segundos.
+
 [English summary below](#english-summary)
 
 ## O que ele faz
@@ -94,6 +96,16 @@ docker compose up --build   # http://localhost:8000
 
 O banco fica no volume `dados`, então sobrevive a reinícios do container. A imagem roda com um usuário sem privilégios e tem healthcheck.
 
+### Demonstração online (GitHub Pages)
+
+O GitHub Pages só hospeda arquivos estáticos, então a versão online usa o [Pyodide](https://pyodide.org) para rodar o Python no próprio navegador. A tela de chat é a mesma, e as chamadas a `/ask` e `/health` são respondidas pelo mesmo pacote `chatbot_rag`, com a base de conhecimento num SQLite em memória. Só o modo local funciona ali, sem LLM externo.
+
+```bash
+python scripts/build_pages.py   # monta o site em _site/
+```
+
+O workflow `.github/workflows/pages.yml` monta e publica o site a cada push na `main`.
+
 ### Com um LLM de verdade
 
 Copie `.env.example` para `.env` e preencha `OPENAI_API_KEY`. Qualquer API compatível com a da OpenAI funciona, trocando `OPENAI_BASE_URL`. A chave só é lida do ambiente e nunca fica no código. Com `RAG_EMBEDDINGS=openai`, os vetores calculados ficam em cache no SQLite e não são pedidos de novo.
@@ -152,7 +164,7 @@ As duas perguntas que ainda erram estão no relatório do comando `chatbot-rag a
 pytest -q
 ```
 
-Os testes cobrem normalização de texto, divisão em trechos, o banco SQLite, busca, geração local, as chamadas à API da OpenAI (com um servidor falso, sem rede), o fluxo completo, as rotas da API, a configuração, a linha de comando e a meta de qualidade da avaliação. O CI roda tudo em Python 3.10, 3.12 e 3.13, mais o lint, a avaliação e um teste do container.
+Os testes cobrem normalização de texto, divisão em trechos, o banco SQLite, busca, geração local, as chamadas à API da OpenAI (com um servidor falso, sem rede), o fluxo completo, as rotas da API, a configuração, a linha de comando e a meta de qualidade da avaliação e a montagem do site estático. O CI roda tudo em Python 3.10, 3.12 e 3.13, mais o lint, a avaliação e um teste do container.
 
 ## Estrutura
 
@@ -172,6 +184,8 @@ src/chatbot_rag/
   static/         tela de chat
 base_conhecimento/  26 textos sobre música
 avaliacao/          perguntas de avaliação
+pages/              demonstração online (ponte com o Pyodide)
+scripts/            monta o site do GitHub Pages
 ```
 
 ## Licença
@@ -189,7 +203,8 @@ A music theory chatbot built with Python and FastAPI using Retrieval-Augmented G
 - Every answer cites its sources; the LLM prompt treats retrieved text as data to resist prompt injection.
 - REST API (ask, add/remove documents, reindex), a small web chat UI and a CLI.
 - Retrieval evaluation on 67 labeled questions: hit@1 88%, hit@3 97%, MRR 0.92, enforced in CI.
-- Docker image (non-root, healthcheck, persistent volume), 49 tests, GitHub Actions on Python 3.10 to 3.13.
+- [Live demo](https://joaovictorpachecoferreira.github.io/Chatbot-RAG/) on GitHub Pages: the same package runs in the browser with Pyodide.
+- Docker image (non-root, healthcheck, persistent volume), 51 tests, GitHub Actions on Python 3.10 to 3.13.
 
 ```bash
 pip install -e ".[dev]" && chatbot-rag servir    # or: docker compose up --build

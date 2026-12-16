@@ -11,9 +11,10 @@ from __future__ import annotations
 import math
 from collections import Counter
 from collections.abc import Sequence
-from typing import Protocol
+from typing import TYPE_CHECKING, Protocol
 
-import httpx
+if TYPE_CHECKING:  # httpx só é necessário com a API da OpenAI
+    import httpx
 
 from .text import tokenize
 
@@ -108,7 +109,11 @@ class OpenAIEmbedder:
     ) -> None:
         self.model = model
         self.name = f"openai:{model}"
-        self._client = client or httpx.Client(timeout=30.0)
+        if client is None:
+            import httpx
+
+            client = httpx.Client(timeout=30.0)
+        self._client = client
         self._url = f"{base_url.rstrip('/')}/embeddings"
         self._headers = {"Authorization": f"Bearer {api_key}"}
         self._batch_size = batch_size

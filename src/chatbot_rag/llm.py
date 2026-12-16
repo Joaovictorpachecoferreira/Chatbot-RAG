@@ -11,9 +11,10 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
-from typing import Protocol
+from typing import TYPE_CHECKING, Protocol
 
-import httpx
+if TYPE_CHECKING:  # httpx só é necessário com a API da OpenAI
+    import httpx
 
 from .index import SearchResult
 from .lexical import (
@@ -128,7 +129,11 @@ class OpenAIChatLLM:
         self.model = model
         self.name = f"openai:{model}"
         self.temperature = temperature
-        self._client = client or httpx.Client(timeout=60.0)
+        if client is None:
+            import httpx
+
+            client = httpx.Client(timeout=60.0)
+        self._client = client
         self._url = f"{base_url.rstrip('/')}/chat/completions"
         self._headers = {"Authorization": f"Bearer {api_key}"}
 
